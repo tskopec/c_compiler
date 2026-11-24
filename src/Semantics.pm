@@ -5,12 +5,16 @@ use feature qw(say state isa signatures);
 
 use ADT::AlgebraicTypes qw(:AST :C :ATT :INI :STOR :T is_ADT);
 use TypeUtils qw(/^MAX_/ get_common_type get_common_pointer_type convert_type convert_as_if_by_assignment types_equal
-	create_const get_static_init flatten_init is_arithmetic is_integer is_character is_scalar is_complete is_pointer_to_complete
-	is_array_of_incomplete validate_type_specifier alignment_of size_of);
+	create_const get_static_init flatten_init is_arithmetic is_integer is_character is_scalar is_complete is_incomplete_struct
+	is_pointer_to_complete is_array_of_incomplete validate_type_specifier alignment_of size_of);
 use Utils qw(align_to);
 
-our (%symbol_table, 	# name => { type, attrs }
-	 %type_table);		# name => { alignment, size, members => {membr1 => { member_name, member_type, offset }, membr2 => {...}, '*' => [vseci membri] } }
+our (%symbol_table, # name => { type, attrs }
+					# _______________________
+	%type_table); 	# name => { alignment, size,
+					# members => { 	membr1 => { member_name, member_type, offset },
+					#   			membr2 => {...},
+					#   			'*' => [vseci membri] } }
 
 sub run {
 	(%symbol_table, %type_table) = ();
@@ -202,8 +206,8 @@ sub resolve_expr_ids {
 	my ($expr, $ids_map, $tag_map) = @_;
 	$expr->match({
 		AST_ConstantExpr => sub($const, $type) { ; },
-		AST_Cast => sub($expr, $type) {
-			resolve_expr_ids($expr, $ids_map, $tag_map);
+		AST_Cast => sub($e, $type) {
+			resolve_expr_ids($e, $ids_map, $tag_map);
 		},
 		AST_Var => sub($name, $type) {
 			$expr->set('ident', ($ids_map->{$name}{uniq_name} // die "undeclared variable $name"));
@@ -239,10 +243,10 @@ sub resolve_expr_ids {
 		},
 		AST_SizeOfT => sub($of_type, $type) { ; },
 		AST_Dot => sub($struct, $member, $type) {
-			resolve_expr_ids($_, $ids_map, $tag_map) for ($struct, $member);
+			resolve_expr_ids($struct, $ids_map, $tag_map);
 		},
 		AST_Arrow => sub($struct, $pointer, $type) {
-			resolve_expr_ids($_, $ids_map, $tag_map) for ($struct, $pointer);
+			resolve_expr_ids($struct, $ids_map, $tag_map);
 		},
 		default => sub {
 			die "unknown expression $expr"
@@ -255,7 +259,8 @@ sub resolve_type {
 	my ($type, $tag_map) = @_;
 	$type->match({
 		T_Struct => sub($tag) {
-			if ($tag !~ /\.\d+$/) { # prasarna, TODO spravit to aby se kazdy typ resolvoval jenom jednou
+			if ($tag !~ /\.\d+$/) {
+				# prasarna, TODO spravit to aby se kazdy typ resolvoval jenom jednou
 				die "undeclared struct $tag" unless (exists $tag_map->{$tag});
 				$type->set('tag', $tag_map->{$tag}{uniq_tag});
 			}
@@ -327,11 +332,11 @@ sub check_type {
 					type => $fun_type,
 					attrs => ATT_FunAttrs(
 						($already_defined || $has_body),
-						0+$global
+						0 + $global
 					)
 				};
 				if ($has_body) {
-					if (grep { !is_complete($_) } ($fun_type->get('ret_type'), $fun_type->get('param_types')->@*)) {
+					if (grep { is_incomplete_struct($_) } ($fun_type->get('ret_type'), $fun_type->get('param_types')->@*)) {
 						die "fundef with incomplete struct type: $name";
 					}
 					for (my $i = 0; $i < @$params; $i++) {
@@ -346,13 +351,13 @@ sub check_type {
 				if (defined($init) && !is_complete($type) && !$storage->is('STOR_Extern')) {
 					die "defining variable of incomplete type: $name";
 				}
-	###### file scope var
+				###### file scope var
 				if (is_ADT($parent_node, 'AST_Program')) {
 					if (defined $init) {
-						check_init_type($init, $type);
+						check_init_type($init, $type); # TODO slo by dat na jedno misto?
 					}
 					my $init_val = (defined $init)
-						? get_initial_value($init)
+						? INI_Initial([ get_initial_value($init) ])
 						: is_ADT($storage, 'STOR_Extern') ? INI_NoInitializer : INI_Tentative;
 					my $global = not is_ADT($storage, 'STOR_Static');
 
@@ -374,9 +379,9 @@ sub check_type {
 					}
 					$symbol_table{$name} = {
 						type => $type,
-						attrs => ATT_StaticAttrs($init_val, 0+$global)
+						attrs => ATT_StaticAttrs($init_val, 0 + $global)
 					};
-	###### local var
+					###### local var
 				} else {
 					if ($parent_node isa 'ADT::ADT' && $parent_node->is('AST_ForInitDeclaration') && defined($storage)) {
 						die "for loop header var $name declaration with storage class";
@@ -397,7 +402,7 @@ sub check_type {
 						} else {
 							$init = zero_initializer($type);
 						}
-						my $init_val = get_initial_value($init);
+						my $init_val = INI_Initial([ get_initial_value($init) ]);
 						$symbol_table{$name} = {
 							type => $type,
 							attrs => ATT_StaticAttrs($init_val, 0)
@@ -414,7 +419,10 @@ sub check_type {
 			AST_StructDeclaration => sub($tag, $members) {
 				return unless (@$members);
 				die "duplicate struct declaration: $tag" if (exists($type_table{$tag}));
-				die "duplicate members" if do { my %h = map {($_->{name}, 1)} @$members; keys(%h) != @$members};
+				die "duplicate members" if do {
+					my %h = map { ($_->{name}, 1) } @$members;
+					keys(%h) != @$members
+				};
 				die "member of incomplete type" if grep { !is_complete($_->{type}) } @$members;
 				die "member of incomplete array type" if grep { is_array_of_incomplete($_) } @$members;
 				my ($struct_alignment, $struct_size) = (1, 0);
@@ -431,7 +439,7 @@ sub check_type {
 					size => $struct_size,
 					alignment => $struct_alignment,
 					members => { '*' => \@m_entries,
-								(map { ($_->{name}, $_) } @m_entries) }
+						(map { ($_->{name}, $_) } @m_entries) }
 				};
 			},
 			AST_FunctionCall => sub($name, $args, $dummy_type) {
@@ -539,8 +547,8 @@ sub check_type {
 						my $common_type = $is_pointer_op
 							? get_common_pointer_type($e1, $e2)
 							: is_arithmetic($t1, $t2)
-								? get_common_type($t1, $t2)
-								: die "bad types $t1 $t2";
+							? get_common_type($t1, $t2)
+							: die "bad types $t1 $t2";
 						$node->set('expr1', convert_type($e1, $common_type), 'expr2', convert_type($e2, $common_type), 'type', T_Int);
 					},
 					'AST_LessThan, AST_LessOrEqual, AST_GreaterThan, AST_GreaterOrEqual' => sub {
@@ -563,8 +571,8 @@ sub check_type {
 				die "$lhs not lvalue" unless is_lval($lhs);
 				$rhs = check_type_and_decay($rhs);
 				$node->set('lhs', $lhs,
-						   'rhs', convert_as_if_by_assignment($rhs, $lhs->get('type')),
-						   'type', $lhs->get('type'));
+					'rhs', convert_as_if_by_assignment($rhs, $lhs->get('type')),
+					'type', $lhs->get('type'));
 			},
 			AST_Conditional => sub($cond, $then, $else, $dummy_type) {
 				($cond, $then, $else) = map { check_type_and_decay($_) } ($cond, $then, $else);
@@ -578,9 +586,9 @@ sub check_type {
 					? get_common_pointer_type($then, $else)
 					: get_common_type($then_type, $else_type);
 				$node->set('cond', $cond,
-						   'then', convert_type($then, $common_type),
-						   'else', convert_type($else, $common_type),
-						   'type', $common_type);
+					'then', convert_type($then, $common_type),
+					'else', convert_type($else, $common_type),
+					'type', $common_type);
 			},
 			AST_Return => sub($expr) {
 				if (defined $expr) {
@@ -621,22 +629,22 @@ sub check_type {
 			},
 			AST_SizeOf => sub($expr, $dummy_type) {
 				check_type($expr);
-				die "size of incomplete type" unless is_complete($expr->get('type'));
+				die "size of incomplete type" if (is_incomplete_struct($expr->get('type')));
 				$node->set('type', T_ULong);
 			},
 			AST_SizeOfT => sub($of_type, $type) {
 				validate_type_specifier($type);
-				die "size of incomplete type" unless is_complete($type);
+				die "size of incomplete type $type" if is_incomplete_struct($type);
 				$node->set('type', T_ULong);
 			},
 			AST_String => sub($val, $type) { ; },
 			AST_Dot => sub($struct, $member, $dummy_type) {
 				check_type_and_decay($struct);
 				$struct->get('type')->match({
-					T_Structure => sub($tag) {
+					T_Struct => sub($tag) {
 						my $struct_entry = $type_table{$tag} // die "no struct $tag";
-						my $member_entry = $struct_entry->{$member} // die "no member $member";
-						$node->set('type', $member_entry->get('type'));
+						my $member_entry = $struct_entry->{members}{$member} // die "no member $member";
+						$node->set('type', $member_entry->{type});
 					},
 					default => sub { die "accessing non-structure $struct" }
 				});
@@ -645,10 +653,10 @@ sub check_type {
 				check_type_and_decay($pointer);
 				die "not pointer $pointer" unless ((my $p_type = $pointer->get('type'))->is('T_Pointer'));
 				$p_type->get('to_type')->match({
-					T_Structure => sub($tag) {
+					T_Struct => sub($tag) {
 						my $struct_entry = $type_table{$tag} // die "no struct $tag";
-						my $member_entry = $struct_entry->{$member} // die "no member $member";
-						$node->set('type', $member_entry->get('type'));
+						my $member_entry = $struct_entry->{members}{$member} // die "no member $member";
+						$node->set('type', $member_entry->{type});
 					},
 					default => sub { die "not pointing to struct: $p_type" }
 				});
@@ -675,15 +683,29 @@ sub check_init_type {
 			}
 		},
 		AST_CompoundInit => sub($inits, $dummy_type) {
-			die "cant initialize scalar $target_type with compound init $init" unless ($target_type->is('T_Array'));
-			die "too many vals in compound init: @{[ @$inits ]}" if (@$inits > $target_type->get('size'));
-			my ($elem_type, $arr_size) = $target_type->values_in_order('T_Array');
-			for my $i (@$inits) {
-				check_init_type($i, $elem_type);
-			}
-			while (@$inits < $arr_size) {
-				push(@$inits, zero_initializer($elem_type));
-			}
+			$target_type->match({
+				T_Array => sub($elem_type, $size) {
+					die "too many vals in compound init: @{[ @$inits ]}" if (@$inits > $size);
+					check_init_type($_, $elem_type) for (@$inits);
+					push(@$inits, zero_initializer($elem_type)) while (@$inits < $size);
+				},
+				T_Struct => sub($tag) {
+					my $struct_entry = $type_table{$tag} // die "no struct '$tag'";
+					die "too many inits for '$tag'\n\t@$inits" if (@$inits > $struct_entry->{members}{'*'}->@*);
+					my @member_entries = $struct_entry->{members}{'*'}->@*;
+					for (my $i = 0; $i < @member_entries; $i++) {
+						my $member_type = $member_entries[$i]->{type};
+						if ($i < @$inits) {
+							check_init_type($inits->[$i], $member_type);
+						} else {
+							push(@$inits, zero_initializer($member_type));
+						}
+					}
+				},
+				default => sub {
+					die "cant initialize scalar $target_type with compound init $init";
+				}
+			});
 		}
 	});
 	$init->set('type', $target_type);
@@ -691,30 +713,53 @@ sub check_init_type {
 
 sub get_initial_value {
 	my $ast_init = shift;
-	return INI_Initial([ map {
-		my ($init_expr, $init_type) = $_->values_in_order('AST_SingleInit');
-		while ($init_expr->is("AST_Cast")) {
-			$init_expr = $init_expr->get('expr');
-		}
-		$init_expr->match({
-			AST_ConstantExpr => sub($const, $const_type) { get_static_init($const, $init_type) },
-			AST_String => sub($str, $str_type) {
-				if ($init_type->is('T_Array')) {
-					get_static_init($str, $init_type);
-				} elsif ($init_type->is('T_Pointer')) {
-					my $name = ".string_const_" . $main::global_counter++;
-					$symbol_table{$name} = {
-						type => T_Array(T_Char, length($str) + 1),
-						attrs => ATT_ConstantAttrs(SI_StringInit($str, 1))
-					};
-					get_static_init($str, $init_type, $name);
-				} else {
-					die "wtf";
+	return $ast_init->get('type')->match({
+		AST_Struct => sub($tag) {
+			die "cant init struct with single init" if ($ast_init->is('AST_SingleInit'));
+			my $struct_entry = $type_table{$tag};
+			die "too many inits" if ($struct_entry->{members}{'*'}->@* < $ast_init->get('inits')->@*);
+			my @inits;
+			my $current_offset = 0;
+			while (my ($idx, $init) = each $ast_init->get('inits')->@*) {
+				my $member_entry = $struct_entry->{members}{'*'}[$idx];
+				if (my $offset_diff = $member_entry->{offset} - $current_offset) {
+					push @inits, ZeroInit($offset_diff);
 				}
-			},
-			default => sub { die "initializer is not a constant: $_" }
-		});
-	} flatten_init($ast_init) ]);
+				push @inits, get_initial_value($init);
+				$current_offset = $member_entry->{offset} + size_of($member_entry->get('type'));
+			}
+			if (my $size_diff = $struct_entry->{size} - $current_offset) {
+				push @inits, ZeroInit($size_diff);
+			}
+			@inits;
+		},
+		default => sub {
+			map {
+				my ($init_expr, $init_type) = $_->values_in_order('AST_SingleInit');
+				while ($init_expr->is("AST_Cast")) {
+					$init_expr = $init_expr->get('expr');
+				}
+				$init_expr->match({
+					AST_ConstantExpr => sub($const, $const_type) { get_static_init($const, $init_type) },
+					AST_String => sub($str, $str_type) {
+						if ($init_type->is('T_Array')) {
+							get_static_init($str, $init_type);
+						} elsif ($init_type->is('T_Pointer')) {
+							my $name = ".string_const_" . $main::global_counter++;
+							$symbol_table{$name} = {
+								type => T_Array(T_Char, length($str) + 1),
+								attrs => ATT_ConstantAttrs(SI_StringInit($str, 1))
+							};
+							get_static_init($str, $init_type, $name);
+						} else {
+							die "wtf";
+						}
+					},
+					default => sub { die "initializer is not a constant: $init_expr" }
+				});
+			} flatten_init($ast_init);
+		}
+	});
 }
 
 sub zero_initializer {
@@ -723,7 +768,13 @@ sub zero_initializer {
 		T_Array => sub($elem_type, $size) {
 			AST_CompoundInit([ map { zero_initializer($elem_type) } (1 .. $size) ], $type);
 		},
-		default => sub { AST_SingleInit(AST_ConstantExpr(create_const($type, 0), $type), $type) }
+		T_Struct => sub($tag) {
+			my $struct_entry = $type_table{$tag} // die "no struct $tag";
+			AST_CompoundInit([ map { zero_initializer($_->{type}) } ($struct_entry->{members}{'*'}->@*) ], $type);
+		},
+		default => sub {
+			AST_SingleInit(AST_ConstantExpr(create_const($type, 0), $type), $type)
+		}
 	});
 }
 

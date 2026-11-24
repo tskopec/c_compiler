@@ -7,7 +7,7 @@ use ADT::AlgebraicTypes qw(:AST :INI :SI :T :C is_ADT);
 
 use base 'Exporter';
 our @EXPORT_OK = qw(MAX_ULONG MAX_LONG MAX_UINT MAX_INT get_type_of_TAC get_common_type get_common_pointer_type
-	get_int_type_rank is_signed is_arithmetic is_integer is_character is_scalar is_complete is_pointer_to_complete is_array_of_incomplete
+	get_int_type_rank is_signed is_arithmetic is_integer is_character is_scalar is_complete is_incomplete_struct is_pointer_to_complete is_array_of_incomplete
 	size_of alignment_of get_base_type convert_type convert_as_if_by_assignment types_equal create_const flatten_init get_static_init validate_type_specifier);
 
 use constant MAX_ULONG => 2 ** 64;
@@ -44,10 +44,14 @@ sub is_complete {
 	return shift()->match({
 		T_Void => 0,
 		T_Struct => sub($tag) {
-			exists $Semantics::type_table{$tag};
+			defined $Semantics::type_table{$tag};
 		},
 		default => 1
 	});
+}
+
+sub is_incomplete_struct {
+	return $_[0]->is('T_Struct') && !is_complete($_[0]);
 }
 
 sub is_pointer_to_complete {

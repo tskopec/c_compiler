@@ -1,0 +1,314 @@
+======================================================================
+FAIL: test_invalid_types/invalid_incomplete_structs/deref_incomplete_struct_pointer (test_framework.basic.TestChapter18.test_invalid_types/invalid_incomplete_structs/deref_incomplete_struct_pointer)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/tom/programy/perl/c_compiler/writing-a-c-compiler-tests/test_framework/basic.py", line 580, in test_invalid
+    self.compile_failure(program)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/tom/programy/perl/c_compiler/writing-a-c-compiler-tests/test_framework/basic.py", line 334, in compile_failure
+    with self.assertRaises(
+         ~~~~~~~~~~~~~~~~~^
+        subprocess.CalledProcessError, msg=f"Didn't catch error in {source_file}"
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ):
+    ^
+AssertionError: Didn't catch error in /home/tom/programy/perl/c_compiler/writing-a-c-compiler-tests/tests/chapter_18/invalid_types/invalid_incomplete_structs/deref_incomplete_struct_pointer.c
+
+======================================================================
+FAIL: test_invalid_types/invalid_incomplete_structs/incomplete_local_var (test_framework.basic.TestChapter18.test_invalid_types/invalid_incomplete_structs/incomplete_local_var)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/tom/programy/perl/c_compiler/writing-a-c-compiler-tests/test_framework/basic.py", line 580, in test_invalid
+    self.compile_failure(program)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/tom/programy/perl/c_compiler/writing-a-c-compiler-tests/test_framework/basic.py", line 334, in compile_failure
+    with self.assertRaises(
+         ~~~~~~~~~~~~~~~~~^
+        subprocess.CalledProcessError, msg=f"Didn't catch error in {source_file}"
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ):
+    ^
+AssertionError: Didn't catch error in /home/tom/programy/perl/c_compiler/writing-a-c-compiler-tests/tests/chapter_18/invalid_types/invalid_incomplete_structs/incomplete_local_var.c
+
+======================================================================
+FAIL: test_invalid_types/invalid_incomplete_structs/incomplete_return_type_funcall (test_framework.basic.TestChapter18.test_invalid_types/invalid_incomplete_structs/incomplete_return_type_funcall)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/tom/programy/perl/c_compiler/writing-a-c-compiler-tests/test_framework/basic.py", line 580, in test_invalid
+    self.compile_failure(program)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/tom/programy/perl/c_compiler/writing-a-c-compiler-tests/test_framework/basic.py", line 334, in compile_failure
+    with self.assertRaises(
+         ~~~~~~~~~~~~~~~~~^
+        subprocess.CalledProcessError, msg=f"Didn't catch error in {source_file}"
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ):
+    ^
+AssertionError: Didn't catch error in /home/tom/programy/perl/c_compiler/writing-a-c-compiler-tests/tests/chapter_18/invalid_types/invalid_incomplete_structs/incomplete_return_type_funcall.c
+
+======================================================================
+FAIL: test_invalid_types/invalid_incomplete_structs/incomplete_struct_full_expr (test_framework.basic.TestChapter18.test_invalid_types/invalid_incomplete_structs/incomplete_struct_full_expr)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/tom/programy/perl/c_compiler/writing-a-c-compiler-tests/test_framework/basic.py", line 580, in test_invalid
+    self.compile_failure(program)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/tom/programy/perl/c_compiler/writing-a-c-compiler-tests/test_framework/basic.py", line 334, in compile_failure
+    with self.assertRaises(
+         ~~~~~~~~~~~~~~~~~^
+        subprocess.CalledProcessError, msg=f"Didn't catch error in {source_file}"
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ):
+    ^
+AssertionError: Didn't catch error in /home/tom/programy/perl/c_compiler/writing-a-c-compiler-tests/tests/chapter_18/invalid_types/invalid_incomplete_structs/incomplete_struct_full_expr.c
+
+======================================================================
+FAIL: test_invalid_types/invalid_incomplete_structs/incomplete_tentative_def (test_framework.basic.TestChapter18.test_invalid_types/invalid_incomplete_structs/incomplete_tentative_def)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/tom/programy/perl/c_compiler/writing-a-c-compiler-tests/test_framework/basic.py", line 580, in test_invalid
+    self.compile_failure(program)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/tom/programy/perl/c_compiler/writing-a-c-compiler-tests/test_framework/basic.py", line 334, in compile_failure
+    with self.assertRaises(
+         ~~~~~~~~~~~~~~~~~^
+        subprocess.CalledProcessError, msg=f"Didn't catch error in {source_file}"
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ):
+    ^
+AssertionError: Didn't catch error in /home/tom/programy/perl/c_compiler/writing-a-c-compiler-tests/tests/chapter_18/invalid_types/invalid_incomplete_structs/incomplete_tentative_def.c
+
+======================================================================
+FAIL: test_invalid_types/invalid_struct_declaration/invalid_array_member (test_framework.basic.TestChapter18.test_invalid_types/invalid_struct_declaration/invalid_array_member)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/tom/programy/perl/c_compiler/writing-a-c-compiler-tests/test_framework/basic.py", line 580, in test_invalid
+    self.compile_failure(program)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/tom/programy/perl/c_compiler/writing-a-c-compiler-tests/test_framework/basic.py", line 334, in compile_failure
+    with self.assertRaises(
+         ~~~~~~~~~~~~~~~~~^
+        subprocess.CalledProcessError, msg=f"Didn't catch error in {source_file}"
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ):
+    ^
+AssertionError: Didn't catch error in /home/tom/programy/perl/c_compiler/writing-a-c-compiler-tests/tests/chapter_18/invalid_types/invalid_struct_declaration/invalid_array_member.c
+
+======================================================================
+FAIL: test_invalid_types/tag_resolution/conflicting_fun_param_types (test_framework.basic.TestChapter18.test_invalid_types/tag_resolution/conflicting_fun_param_types)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/tom/programy/perl/c_compiler/writing-a-c-compiler-tests/test_framework/basic.py", line 580, in test_invalid
+    self.compile_failure(program)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/tom/programy/perl/c_compiler/writing-a-c-compiler-tests/test_framework/basic.py", line 334, in compile_failure
+    with self.assertRaises(
+         ~~~~~~~~~~~~~~~~~^
+        subprocess.CalledProcessError, msg=f"Didn't catch error in {source_file}"
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ):
+    ^
+AssertionError: Didn't catch error in /home/tom/programy/perl/c_compiler/writing-a-c-compiler-tests/tests/chapter_18/invalid_types/tag_resolution/conflicting_fun_param_types.c
+
+======================================================================
+FAIL: test_valid/no_structure_parameters/libraries/initializers/auto_struct_initializers_client (test_framework.basic.TestChapter18.test_valid/no_structure_parameters/libraries/initializers/auto_struct_initializers_client)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/tom/programy/perl/c_compiler/writing-a-c-compiler-tests/test_framework/basic.py", line 592, in test_valid
+    self.compile_success(program)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/tom/programy/perl/c_compiler/writing-a-c-compiler-tests/test_framework/basic.py", line 359, in compile_success
+    self.assertEqual(
+    ~~~~~~~~~~~~~~~~^
+        result.returncode,
+        ^^^^^^^^^^^^^^^^^^
+        0,
+        ^^
+        msg=f"compilation of {source_file} failed with error:\n{result.stderr}",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: compilation of /home/tom/programy/perl/c_compiler/writing-a-c-compiler-tests/tests/chapter_18/valid/no_structure_parameters/libraries/initializers/auto_struct_initializers_client.c failed with error:
+initializer is not a constant: AST_AddrOf(expr: "AST_String(val: "Another string literal", type: "T_Array(elem_type: "T_Char", size: "23")")", type: "T_Pointer(to_type: "T_Char")") at /home/tom/programy/perl/c_compiler/c_compiler/src/Semantics.pm line 758.
+
+
+======================================================================
+FAIL: test_valid/no_structure_parameters/libraries/initializers/nested_static_struct_initializers_client (test_framework.basic.TestChapter18.test_valid/no_structure_parameters/libraries/initializers/nested_static_struct_initializers_client)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/tom/programy/perl/c_compiler/writing-a-c-compiler-tests/test_framework/basic.py", line 592, in test_valid
+    self.compile_success(program)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/tom/programy/perl/c_compiler/writing-a-c-compiler-tests/test_framework/basic.py", line 359, in compile_success
+    self.assertEqual(
+    ~~~~~~~~~~~~~~~~^
+        result.returncode,
+        ^^^^^^^^^^^^^^^^^^
+        0,
+        ^^
+        msg=f"compilation of {source_file} failed with error:\n{result.stderr}",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: compilation of /home/tom/programy/perl/c_compiler/writing-a-c-compiler-tests/tests/chapter_18/valid/no_structure_parameters/libraries/initializers/nested_static_struct_initializers_client.c failed with error:
+initializer is not a constant: AST_AddrOf(expr: "AST_String(val: "Hello!", type: "T_Array(elem_type: "T_Char", size: "7")")", type: "T_Pointer(to_type: "T_Char")") at /home/tom/programy/perl/c_compiler/c_compiler/src/Semantics.pm line 758.
+
+
+======================================================================
+FAIL: test_valid/no_structure_parameters/libraries/initializers/static_struct_initializers_client (test_framework.basic.TestChapter18.test_valid/no_structure_parameters/libraries/initializers/static_struct_initializers_client)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/tom/programy/perl/c_compiler/writing-a-c-compiler-tests/test_framework/basic.py", line 592, in test_valid
+    self.compile_success(program)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/tom/programy/perl/c_compiler/writing-a-c-compiler-tests/test_framework/basic.py", line 359, in compile_success
+    self.assertEqual(
+    ~~~~~~~~~~~~~~~~^
+        result.returncode,
+        ^^^^^^^^^^^^^^^^^^
+        0,
+        ^^
+        msg=f"compilation of {source_file} failed with error:\n{result.stderr}",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: compilation of /home/tom/programy/perl/c_compiler/writing-a-c-compiler-tests/tests/chapter_18/valid/no_structure_parameters/libraries/initializers/static_struct_initializers_client.c failed with error:
+initializer is not a constant: AST_AddrOf(expr: "AST_String(val: "Hello", type: "T_Array(elem_type: "T_Char", size: "6")")", type: "T_Pointer(to_type: "T_Char")") at /home/tom/programy/perl/c_compiler/c_compiler/src/Semantics.pm line 758.
+
+
+======================================================================
+FAIL: test_valid/no_structure_parameters/libraries/opaque_struct (test_framework.basic.TestChapter18.test_valid/no_structure_parameters/libraries/opaque_struct)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/tom/programy/perl/c_compiler/writing-a-c-compiler-tests/test_framework/basic.py", line 592, in test_valid
+    self.compile_success(program)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/tom/programy/perl/c_compiler/writing-a-c-compiler-tests/test_framework/basic.py", line 359, in compile_success
+    self.assertEqual(
+    ~~~~~~~~~~~~~~~~^
+        result.returncode,
+        ^^^^^^^^^^^^^^^^^^
+        0,
+        ^^
+        msg=f"compilation of {source_file} failed with error:\n{result.stderr}",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: compilation of /home/tom/programy/perl/c_compiler/writing-a-c-compiler-tests/tests/chapter_18/valid/no_structure_parameters/libraries/opaque_struct.c failed with error:
+initializer is not a constant: AST_AddrOf(expr: "AST_String(val: "static struct", type: "T_Array(elem_type: "T_Char", size: "14")")", type: "T_Pointer(to_type: "T_Char")") at /home/tom/programy/perl/c_compiler/c_compiler/src/Semantics.pm line 758.
+
+
+======================================================================
+FAIL: test_valid/no_structure_parameters/scalar_member_access/arrow (test_framework.basic.TestChapter18.test_valid/no_structure_parameters/scalar_member_access/arrow)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/tom/programy/perl/c_compiler/writing-a-c-compiler-tests/test_framework/basic.py", line 592, in test_valid
+    self.compile_success(program)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/tom/programy/perl/c_compiler/writing-a-c-compiler-tests/test_framework/basic.py", line 359, in compile_success
+    self.assertEqual(
+    ~~~~~~~~~~~~~~~~^
+        result.returncode,
+        ^^^^^^^^^^^^^^^^^^
+        0,
+        ^^
+        msg=f"compilation of {source_file} failed with error:\n{result.stderr}",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: compilation of /home/tom/programy/perl/c_compiler/writing-a-c-compiler-tests/tests/chapter_18/valid/no_structure_parameters/scalar_member_access/arrow.c failed with error:
+no str constant at /home/tom/programy/perl/c_compiler/c_compiler/src/TypeUtils.pm line 269.
+
+
+======================================================================
+FAIL: test_valid/no_structure_parameters/scalar_member_access/dot (test_framework.basic.TestChapter18.test_valid/no_structure_parameters/scalar_member_access/dot)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/tom/programy/perl/c_compiler/writing-a-c-compiler-tests/test_framework/basic.py", line 592, in test_valid
+    self.compile_success(program)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/tom/programy/perl/c_compiler/writing-a-c-compiler-tests/test_framework/basic.py", line 359, in compile_success
+    self.assertEqual(
+    ~~~~~~~~~~~~~~~~^
+        result.returncode,
+        ^^^^^^^^^^^^^^^^^^
+        0,
+        ^^
+        msg=f"compilation of {source_file} failed with error:\n{result.stderr}",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: compilation of /home/tom/programy/perl/c_compiler/writing-a-c-compiler-tests/tests/chapter_18/valid/no_structure_parameters/scalar_member_access/dot.c failed with error:
+no str constant at /home/tom/programy/perl/c_compiler/c_compiler/src/TypeUtils.pm line 269.
+
+
+======================================================================
+FAIL: test_valid/no_structure_parameters/scalar_member_access/nested_struct (test_framework.basic.TestChapter18.test_valid/no_structure_parameters/scalar_member_access/nested_struct)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/tom/programy/perl/c_compiler/writing-a-c-compiler-tests/test_framework/basic.py", line 592, in test_valid
+    self.compile_success(program)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/tom/programy/perl/c_compiler/writing-a-c-compiler-tests/test_framework/basic.py", line 359, in compile_success
+    self.assertEqual(
+    ~~~~~~~~~~~~~~~~^
+        result.returncode,
+        ^^^^^^^^^^^^^^^^^^
+        0,
+        ^^
+        msg=f"compilation of {source_file} failed with error:\n{result.stderr}",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: compilation of /home/tom/programy/perl/c_compiler/writing-a-c-compiler-tests/tests/chapter_18/valid/no_structure_parameters/scalar_member_access/nested_struct.c failed with error:
+not pointer AST_Arrow(pointer: "AST_Var(ident: "s_ptr.11", type: "T_Pointer(to_type: "T_Struct(tag: "outer.4")")")", member: "in_array", type: "T_Array(elem_type: "T_Struct(tag: "inner.3")", size: "4")") at /home/tom/programy/perl/c_compiler/c_compiler/src/Semantics.pm line 654.
+
+
+======================================================================
+FAIL: test_valid/no_structure_parameters/semantic_analysis/incomplete_structs (test_framework.basic.TestChapter18.test_valid/no_structure_parameters/semantic_analysis/incomplete_structs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/tom/programy/perl/c_compiler/writing-a-c-compiler-tests/test_framework/basic.py", line 592, in test_valid
+    self.compile_success(program)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/tom/programy/perl/c_compiler/writing-a-c-compiler-tests/test_framework/basic.py", line 359, in compile_success
+    self.assertEqual(
+    ~~~~~~~~~~~~~~~~^
+        result.returncode,
+        ^^^^^^^^^^^^^^^^^^
+        0,
+        ^^
+        msg=f"compilation of {source_file} failed with error:\n{result.stderr}",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: compilation of /home/tom/programy/perl/c_compiler/writing-a-c-compiler-tests/tests/chapter_18/valid/no_structure_parameters/semantic_analysis/incomplete_structs.c failed with error:
+initializer is not a constant: AST_AddrOf(expr: "AST_String(val: "I'm a struct!", type: "T_Array(elem_type: "T_Char", size: "14")")", type: "T_Pointer(to_type: "T_Char")") at /home/tom/programy/perl/c_compiler/c_compiler/src/Semantics.pm line 758.
+
+
+======================================================================
+FAIL: test_valid/no_structure_parameters/size_and_offset_calculations/member_offsets (test_framework.basic.TestChapter18.test_valid/no_structure_parameters/size_and_offset_calculations/member_offsets)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/tom/programy/perl/c_compiler/writing-a-c-compiler-tests/test_framework/basic.py", line 592, in test_valid
+    self.compile_success(program)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/tom/programy/perl/c_compiler/writing-a-c-compiler-tests/test_framework/basic.py", line 359, in compile_success
+    self.assertEqual(
+    ~~~~~~~~~~~~~~~~^
+        result.returncode,
+        ^^^^^^^^^^^^^^^^^^
+        0,
+        ^^
+        msg=f"compilation of {source_file} failed with error:\n{result.stderr}",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: compilation of /home/tom/programy/perl/c_compiler/writing-a-c-compiler-tests/tests/chapter_18/valid/no_structure_parameters/size_and_offset_calculations/member_offsets.c failed with error:
+not pointer AST_Dot(structure: "AST_Subscript(expr1: "AST_AddrOf(expr: "AST_Var(ident: "arr.58", type: "T_Array(elem_type: "T_Struct(tag: "contains_struct_array.9")", size: "3")")", type: "T_Pointer(to_type: "T_Struct(tag: "contains_struct_array.9")")")", expr2: "AST_Cast(expr: "AST_ConstantExpr(constant: "C_ConstInt(val: "0")", type: "T_Int")", type: "T_Long")", type: "T_Struct(tag: "contains_struct_array.9")")", member: "struct_array", type: "T_Array(elem_type: "T_Struct(tag: "eight_bytes.0")", size: "3")") at /home/tom/programy/perl/c_compiler/c_compiler/src/Semantics.pm line 654.
+
+
+----------------------------------------------------------------------
+Ran 192 tests in 10.311s
+
+FAILED (failures=16)
