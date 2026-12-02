@@ -327,21 +327,21 @@ sub parse_expr {
 	while (peek()->is('LEX_Operator')) {
 		my $op = peek()->get('op');
 		last if $op eq ':';
-		last if get_precedence($op) < $min_prec;
+		last if ((my $current_precedence = get_precedence($op)) < $min_prec);
 		if ($op eq '=') {
 			shift @TOKENS;
-			my $right = parse_expr(get_precedence($op));
+			my $right = parse_expr($current_precedence);
 			$left = AST_Assignment($left, $right, T_DummyType());
 		} elsif ($op eq '?') {
 			shift @TOKENS;
 			my $then = parse_expr(0);
 			expect('LEX_Operator', ':');
-			my $else = parse_expr(get_precedence($op));
+			my $else = parse_expr($current_precedence);
 			$left = AST_Conditional($left, $then, $else, T_DummyType());
 		} else {
 			my $op_token = shift @TOKENS;
-			my $op_node = parse_binop($op_token->get('op'));
-			my $right = parse_expr(get_precedence($op) + 1);
+			my $op_node = parse_binop($op_token);
+			my $right = parse_expr($current_precedence + 1);
 			$left = AST_Binary($op_node, $left, $right, T_DummyType());
 		}
 	}
@@ -509,7 +509,7 @@ sub parse_unop {
 }
 
 sub parse_binop {
-	my $op = shift;
+	my $op = shift()->get('op');
 	state $map = {
 		'+' => AST_Add,
 		'-' => AST_Subtract,
@@ -525,7 +525,7 @@ sub parse_binop {
 		'>' => AST_GreaterThan,
 		'>=' => AST_GreaterOrEqual,
 	};
-	return $map->{$op} // die "unknown binop $op";
+	return $map->{$op} // die "unknown binop: $op";
 }
 
 sub get_precedence {

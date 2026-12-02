@@ -383,11 +383,12 @@ sub check_type {
 					};
 					###### local var
 				} else {
-					if ($parent_node isa 'ADT::ADT' && $parent_node->is('AST_ForInitDeclaration') && defined($storage)) {
+					die "local var with incomplete type" unless is_complete($type);
+					if (is_ADT($parent_node, 'AST_ForInitDeclaration') && defined($storage)) {
 						die "for loop header var $name declaration with storage class";
 					}
 					if (is_ADT($storage, 'STOR_Extern')) {
-						die "initalizing local extern variable" if (defined $init);
+						die "initializing local extern variable" if (defined $init);
 						if (exists $symbol_table{$name}) {
 							die "already declared as other type: $name" unless (types_equal(get_symbol_attr($name, 'type'), $type));
 						} else {
@@ -444,6 +445,7 @@ sub check_type {
 			},
 			AST_FunctionCall => sub($name, $args, $dummy_type) {
 				my ($param_types, $ret_type) = (get_symbol_attr($name, 'type'))->values_in_order('T_FunType');
+				die "incomplete return type: $name" if is_incomplete_struct($ret_type);
 				die "wrong number of args: $name" if (@$param_types != @$args);
 				while (my ($i, $arg) = each @$args) {
 					$arg = check_type_and_decay($arg);
@@ -451,7 +453,17 @@ sub check_type {
 				}
 				$node->set('type', $ret_type);
 			},
-			'AST_If, AST_For, AST_While, AST_DoWhile' => sub {
+			AST_For => sub($init, $cond, $post, $body, $label) {
+				check_type($_, $node) for ($init, $cond, $post, $body);
+				$init->match({
+					AST_ForInitExpression => sub($expr) {
+						die "wtf" if (defined($expr) && is_incomplete_struct($expr->get('type')));
+					},
+					default => sub {;}
+				});
+				die "cond expr must be scalar" if (defined($cond) && !is_scalar($cond->get('type')));
+			},
+			'AST_If, AST_While, AST_DoWhile' => sub {
 				check_type($_, $node) for $node->values_in_order();
 				my $cond = $node->get('cond');
 				die "cond expr must be scalar" if (defined($cond) && !is_scalar($cond->get('type')));
@@ -604,6 +616,7 @@ sub check_type {
 				$expr->get('type')->match({
 					T_Pointer => sub($to_type) {
 						die "cant dereference ptr to void" if $to_type->is('T_Void');
+						die "cant dereference ptr to incomplete struct" if is_incomplete_struct($to_type);
 						$node->set('expr', $expr, 'type', $to_type);
 					},
 					default => sub { die "cant dereference $expr" }
@@ -723,13 +736,13 @@ sub get_initial_value {
 			while (my ($idx, $init) = each $ast_init->get('inits')->@*) {
 				my $member_entry = $struct_entry->{members}{'*'}[$idx];
 				if (my $offset_diff = $member_entry->{offset} - $current_offset) {
-					push @inits, ZeroInit($offset_diff);
+					push @inits, SI_ZeroInit($offset_diff);
 				}
 				push @inits, get_initial_value($init);
 				$current_offset = $member_entry->{offset} + size_of($member_entry->get('type'));
 			}
 			if (my $size_diff = $struct_entry->{size} - $current_offset) {
-				push @inits, ZeroInit($size_diff);
+				push @inits, SI_ZeroInit($size_diff);
 			}
 			@inits;
 		},
@@ -755,7 +768,9 @@ sub get_initial_value {
 							die "wtf";
 						}
 					},
-					default => sub { die "initializer is not a constant: $init_expr" }
+					default => sub {
+						die "initializer is not a constant: $init_expr"
+					}
 				});
 			} flatten_init($ast_init);
 		}
